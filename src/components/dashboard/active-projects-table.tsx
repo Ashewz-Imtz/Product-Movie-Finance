@@ -16,6 +16,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { Plus } from "lucide-react";
 
 export type Project = {
   name: string;
@@ -53,9 +56,17 @@ const HealthBadge = ({ health }: { health: Project["health"] }) => {
 export function ActiveProjectsTable({ projects }: { projects: Project[] }) {
   return (
     <Card>
-      <CardHeader>
-        <CardTitle>Active Projects</CardTitle>
-        <CardDescription>An overview of your current projects.</CardDescription>
+      <CardHeader className="flex flex-row items-center justify-between">
+        <div>
+          <CardTitle>Active Projects</CardTitle>
+          <CardDescription>An overview of your current projects.</CardDescription>
+        </div>
+        <Button asChild>
+            <Link href="/project/new">
+                <Plus className="mr-2 h-4 w-4" />
+                Add New Project
+            </Link>
+        </Button>
       </CardHeader>
       <CardContent>
         <Table>
