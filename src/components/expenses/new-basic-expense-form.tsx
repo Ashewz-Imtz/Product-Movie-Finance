@@ -14,6 +14,8 @@ import { Switch } from "../ui/switch";
 import { Label } from "../ui/label";
 import { RecordPaymentDialog } from "./record-payment-dialog";
 import { useProjects } from "@/context/ProjectContext";
+import { QuickAddVendorDialog } from "./quick-add-vendor-dialog";
+import { QuickAddProjectDialog } from "./quick-add-project-dialog";
 
 const FormSectionCard = ({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) => (
   <Card className={className}>
@@ -107,9 +109,7 @@ export function NewBasicExpenseForm() {
                           ))}
                         </SelectContent>
                       </Select>
-                      <Button variant="outline" size="icon">
-                        <Plus className="h-4 w-4" />
-                      </Button>
+                      <QuickAddVendorDialog />
                     </div>
                 </div>
                  <div className="space-y-1">
@@ -125,6 +125,7 @@ export function NewBasicExpenseForm() {
                           ))}
                         </SelectContent>
                       </Select>
+                      <QuickAddProjectDialog />
                     </div>
                 </div>
               </div>
