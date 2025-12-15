@@ -22,14 +22,6 @@ export default function NewProjectPage() {
       <SidebarInset>
         <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
             <h1 className="text-xl font-semibold">Initialize Project</h1>
-            <Tabs defaultValue="production" className="hidden md:block">
-              <TabsList>
-                <TabsTrigger value="production">Production</TabsTrigger>
-                <TabsTrigger value="accounts">Accounts</TabsTrigger>
-                <TabsTrigger value="approver">Approver</TabsTrigger>
-                <TabsTrigger value="admin">Admin</TabsTrigger>
-              </TabsList>
-            </Tabs>
         </header>
         <main className="flex flex-1 items-center justify-center p-4 bg-muted/40">
           <Card className="w-full max-w-lg">
