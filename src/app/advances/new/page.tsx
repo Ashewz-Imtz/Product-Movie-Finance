@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { SidebarNav } from "@/components/dashboard/sidebar-nav";
 import { MainHeader } from "@/components/dashboard/main-header";
@@ -22,11 +23,50 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar";
 import { Textarea } from "@/components/ui/textarea";
 import { useProjects } from '@/context/ProjectContext';
+import { useToast } from '@/hooks/use-toast';
+import type { Advance } from '@/context/ProjectContext';
+import { format } from 'date-fns';
 
 export default function NewAdvancePage() {
-  const { vendors, projects } = useProjects();
-  const [selectedPayee, setSelectedPayee] = useState<string>('');
-  const [selectedProject, setSelectedProject] = useState<string>('');
+  const { vendors, projects, addAdvance } = useProjects();
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const [payee, setPayee] = useState('');
+  const [project, setProject] = useState('');
+  const [date, setDate] = useState<Date | undefined>();
+  const [amount, setAmount] = useState('');
+  const [narration, setNarration] = useState('');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!payee || !project || !date || !amount) {
+        toast({
+            title: "Missing Fields",
+            description: "Please fill out all required fields.",
+            variant: "destructive"
+        });
+        return;
+    }
+
+    const newAdvance: Advance = {
+        id: `adv-${Date.now()}`,
+        payee,
+        project,
+        amount: `₹${parseFloat(amount).toLocaleString('en-IN')}`,
+        date: format(date, 'yyyy-MM-dd'),
+        status: 'Pending',
+    }
+
+    addAdvance(newAdvance);
+
+    toast({
+        title: "Advance Created",
+        description: "The new advance has been added to the list.",
+    });
+
+    router.push('/advances');
+  }
 
   return (
     <SidebarProvider>
@@ -49,11 +89,11 @@ export default function NewAdvancePage() {
                 <div className="w-1 bg-primary h-6 mr-3"></div>
                 <h2 className="text-xl font-semibold">Advance Details</h2>
               </div>
-              <form className="space-y-6">
+              <form className="space-y-6" onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label htmlFor="payee">Payee (Vendor)</Label>
-                    <Select onValueChange={setSelectedPayee} value={selectedPayee}>
+                    <Select onValueChange={setPayee} value={payee}>
                       <SelectTrigger id="payee">
                         <SelectValue placeholder="Select Payee" />
                       </SelectTrigger>
@@ -66,13 +106,13 @@ export default function NewAdvancePage() {
                   </div>
                    <div className="space-y-2">
                     <Label htmlFor="project">Project</Label>
-                    <Select value={selectedProject} onValueChange={setSelectedProject}>
+                    <Select value={project} onValueChange={setProject}>
                       <SelectTrigger id="project">
                         <SelectValue placeholder="Select Project" />
                       </SelectTrigger>
                       <SelectContent>
-                        {projects.map(project => (
-                          <SelectItem key={project.name} value={project.name}>{project.name}</SelectItem>
+                        {projects.map(p => (
+                          <SelectItem key={p.name} value={p.name}>{p.name}</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
@@ -86,11 +126,11 @@ export default function NewAdvancePage() {
                             <PopoverTrigger asChild>
                             <Button variant={"outline"} className="w-full justify-start text-left font-normal" id="advance-date">
                                 <CalendarIcon className="mr-2 h-4 w-4" />
-                                <span>dd/mm/yyyy</span>
+                                {date ? format(date, "dd/MM/yyyy") : <span>dd/mm/yyyy</span>}
                             </Button>
                             </PopoverTrigger>
                             <PopoverContent className="w-auto p-0">
-                            <Calendar mode="single" initialFocus />
+                            <Calendar mode="single" selected={date} onSelect={setDate} initialFocus />
                             </PopoverContent>
                         </Popover>
                     </div>
@@ -98,14 +138,14 @@ export default function NewAdvancePage() {
                         <Label htmlFor="amount">Amount</Label>
                         <div className="relative">
                             <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground">₹</span>
-                            <Input id="amount" placeholder="Enter Amount" type="number" className="pl-8" />
+                            <Input id="amount" placeholder="Enter Amount" type="number" className="pl-8" value={amount} onChange={(e) => setAmount(e.target.value)} />
                         </div>
                     </div>
                 </div>
                 
                 <div className="space-y-2">
                     <Label htmlFor="narration">Narration / Description</Label>
-                    <Textarea id="narration" placeholder="Enter details about the advance..." />
+                    <Textarea id="narration" placeholder="Enter details about the advance..." value={narration} onChange={(e) => setNarration(e.target.value)} />
                 </div>
                 
                 <div className="flex justify-end gap-4 pt-4">

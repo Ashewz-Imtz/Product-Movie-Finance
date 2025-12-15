@@ -24,6 +24,14 @@ export type Advance = {
     status: "Pending" | "Settled";
 };
 
+export type Loan = {
+    id: string;
+    lender: string;
+    amount: string;
+    date: string;
+    status: "Active" | "Paid";
+};
+
 
 const initialProjects: Project[] = [
   { name: "Summer Campaign TVC", type: "Advertisement", spent: "₹1,40,000.00", health: 80 },
@@ -55,6 +63,10 @@ const initialAdvances: Advance[] = [
     { id: "adv-001", payee: "John Doe", project: "Summer Campaign TVC", amount: "₹25,000.00", date: "2025-12-10", status: "Pending" }
 ];
 
+const initialLoans: Loan[] = [
+    { id: "loan-001", lender: "Main Office", amount: "₹5,00,000.00", date: "2025-12-01", status: "Active" }
+]
+
 
 type ProjectContextType = {
   projects: Project[];
@@ -64,10 +76,16 @@ type ProjectContextType = {
   setMetrics: React.Dispatch<React.SetStateAction<Omit<Metric, 'Icon' | 'iconBg' | 'iconColor'>[]>>;
   vendors: Vendor[];
   setVendors: React.Dispatch<React.SetStateAction<Vendor[]>>;
+  addVendor: (vendor: Vendor) => void;
   expenses: Expense[];
   setExpenses: React.Dispatch<React.SetStateAction<Expense[]>>;
+  addExpense: (expense: Expense) => void;
   advances: Advance[];
   setAdvances: React.Dispatch<React.SetStateAction<Advance[]>>;
+  addAdvance: (advance: Advance) => void;
+  loans: Loan[];
+  setLoans: React.Dispatch<React.SetStateAction<Loan[]>>;
+  addLoan: (loan: Loan) => void;
   updateAllMockData: (data: MockDataOutput) => void;
 };
 
@@ -79,15 +97,32 @@ export const ProjectProvider = ({ children }: { children: ReactNode }) => {
   const [vendors, setVendors] = useState<Vendor[]>(initialVendors);
   const [expenses, setExpenses] = useState<Expense[]>(initialExpenses);
   const [advances, setAdvances] = useState<Advance[]>(initialAdvances);
+  const [loans, setLoans] = useState<Loan[]>(initialLoans);
 
 
   const addProject = (project: Project) => {
-    // @ts-ignore
     setProjects((prevProjects) => [project, ...prevProjects]);
   };
+
+  const addVendor = (vendor: Vendor) => {
+    setVendors(prev => [vendor, ...prev]);
+  }
+
+  const addExpense = (expense: Expense) => {
+    setExpenses(prev => [expense, ...prev]);
+  }
+
+  const addAdvance = (advance: Advance) => {
+    setAdvances(prev => [advance, ...prev]);
+  }
+
+  const addLoan = (loan: Loan) => {
+    setLoans(prev => [loan, ...prev]);
+  }
   
   const updateAllMockData = (data: MockDataOutput) => {
     setMetrics(data.metrics);
+    // @ts-ignore
     setProjects(data.projects);
     setVendors(data.vendors);
     setExpenses(data.expenses);
@@ -98,9 +133,10 @@ export const ProjectProvider = ({ children }: { children: ReactNode }) => {
     <ProjectContext.Provider value={{ 
         projects, setProjects, addProject, 
         metrics, setMetrics,
-        vendors, setVendors,
-        expenses, setExpenses,
-        advances, setAdvances,
+        vendors, setVendors, addVendor,
+        expenses, setExpenses, addExpense,
+        advances, setAdvances, addAdvance,
+        loans, setLoans, addLoan,
         updateAllMockData
     }}>
       {children}
