@@ -7,6 +7,12 @@ import { ExpensesList } from "@/components/expenses/expenses-list";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { Search, Filter, Settings } from "lucide-react";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs";
 
 export default function ExpensesPage() {
   return (
@@ -53,7 +59,26 @@ export default function ExpensesPage() {
               </Button>
             </div>
           </div>
-          <ExpensesList />
+          <Tabs defaultValue="all">
+            <TabsList>
+              <TabsTrigger value="all">All</TabsTrigger>
+              <TabsTrigger value="to-approve">To Approve</TabsTrigger>
+              <TabsTrigger value="approved">Approved</TabsTrigger>
+              <TabsTrigger value="paid">Paid</TabsTrigger>
+            </TabsList>
+            <TabsContent value="all" className="pt-4">
+              <ExpensesList />
+            </TabsContent>
+            <TabsContent value="to-approve" className="pt-4">
+              <p>No expenses to approve.</p>
+            </TabsContent>
+            <TabsContent value="approved" className="pt-4">
+              <p>No approved expenses.</p>
+            </TabsContent>
+            <TabsContent value="paid" className="pt-4">
+              <p>No paid expenses.</p>
+            </TabsContent>
+          </Tabs>
         </main>
       </SidebarInset>
     </SidebarProvider>
