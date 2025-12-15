@@ -11,6 +11,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Calendar } from "../ui/calendar";
 import { Switch } from "../ui/switch";
 import { Label } from "../ui/label";
+import { RecordPaymentDialog } from "./record-payment-dialog";
 
 const FormSectionCard = ({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) => (
   <Card className={className}>
@@ -202,7 +203,7 @@ export function NewBasicExpenseForm() {
                 <Label htmlFor="mark-as-paid">MARK AS PAID</Label>
                 <Switch id="mark-as-paid" />
               </div>
-              <Button variant="outline" className="w-full" disabled>Record Payment</Button>
+              <RecordPaymentDialog />
             </div>
           </FormSectionCard>
         </div>
