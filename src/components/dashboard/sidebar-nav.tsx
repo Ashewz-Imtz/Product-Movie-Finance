@@ -28,7 +28,7 @@ import { Badge } from "@/components/ui/badge";
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/expenses", label: "Expenses", icon: ReceiptText },
+  { href: "/finance", label: "Expenses", icon: ReceiptText },
   { href: "#", label: "Budget & Reports", icon: AreaChart },
   { href: "#", label: "Cash & Bank", icon: Landmark },
   { href: "#", label: "Vendors", icon: Users },
@@ -57,7 +57,7 @@ export function SidebarNav() {
             <SidebarMenuItem key={item.label}>
               <Link href={item.href} legacyBehavior passHref>
                 <SidebarMenuButton
-                  isActive={pathname === item.href}
+                  isActive={pathname.startsWith(item.href) && (item.href !== '/' || pathname === '/')}
                   icon={<item.icon />}
                   tooltip={item.label}
                 >
