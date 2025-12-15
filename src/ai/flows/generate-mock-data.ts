@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview A flow to generate mock data for the dashboard.
@@ -16,9 +17,9 @@ const MetricSchema = z.object({
 
 const ProjectSchema = z.object({
   name: z.string(),
-  type: z.enum(['Commercial', 'Feature Film', 'TV Series']),
+  type: z.enum(['Commercial', 'Feature Film', 'TV Series', 'Advertisement', 'Film', 'Series', 'Event', 'Others']),
   spent: z.string(),
-  health: z.enum(['Healthy', 'At Risk', 'Needs Attention']),
+  health: z.number().min(0).max(100),
 });
 
 const MockDataOutputSchema = z.object({
@@ -37,9 +38,9 @@ const prompt = ai.definePrompt({
   output: { schema: MockDataOutputSchema },
   prompt: `You are a helpful assistant that generates mock data for a production finance dashboard.
   
-  Generate a list of 4 metrics for the overview cards. The titles should be "Total Budget", "Actual Spend", "Pending Approvals", and "Pending Payments". The values should be realistic dollar amounts.
+  Generate a list of 4 metrics for the overview cards. The titles should be "Total Budget", "Actual Spend", "Pending Approval", and "Pending Payment". The values should be realistic dollar amounts in Indian Rupees (₹). For the pending counts, just use a number.
   
-  Generate a list of at least 5 active projects. Each project should have a creative name, a type ('Commercial', 'Feature Film', or 'TV Series'), a spent amount, and a health status ('Healthy', 'At Risk', or 'Needs Attention').
+  Generate a list of at least 5 active projects. Each project should have a creative name, a type ('Commercial', 'Feature Film', 'TV Series', etc.), a spent amount in Indian Rupees (₹), and a health status as a percentage (0-100).
   `,
 });
 

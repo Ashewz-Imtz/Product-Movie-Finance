@@ -25,32 +25,23 @@ export type Project = {
   name: string;
   type: "Commercial" | "Feature Film" | "TV Series" | "Advertisement" | "Film" | "Series" | "Event" | "Others";
   spent: string;
-  health: "Healthy" | "At Risk" | "Needs Attention";
+  health: number; // Changed to number for progress bar
 };
 
-const HealthBadge = ({ health }: { health: Project["health"] }) => {
-  const healthConfig = {
-    "Healthy": {
-      className: "bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300",
-      dotClassName: "bg-green-500",
-    },
-    "At Risk": {
-      className: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300",
-      dotClassName: "bg-yellow-500",
-    },
-    "Needs Attention": {
-      className: "bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300",
-      dotClassName: "bg-red-500",
-    },
+const HealthBar = ({ health }: { health: Project["health"] }) => {
+  const getHealthColor = () => {
+    if (health > 75) return "bg-green-500";
+    if (health > 40) return "bg-yellow-500";
+    return "bg-red-500";
   };
 
-  const config = healthConfig[health];
-
   return (
-    <Badge variant="outline" className={`border-0 ${config.className}`}>
-      <span className={`mr-2 h-2 w-2 rounded-full ${config.dotClassName}`}></span>
-      {health}
-    </Badge>
+    <div className="w-full bg-muted rounded-full h-2.5">
+      <div
+        className={`h-2.5 rounded-full ${getHealthColor()}`}
+        style={{ width: `${health}%` }}
+      ></div>
+    </div>
   );
 };
 
@@ -59,8 +50,8 @@ export function ActiveProjectsTable({ projects }: { projects: Project[] }) {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
-          <CardTitle>Active Projects</CardTitle>
-          <CardDescription>An overview of your current projects.</CardDescription>
+          <CardTitle>All Projects</CardTitle>
+          <CardDescription>An overview of all your projects.</CardDescription>
         </div>
         <Button asChild>
             <Link href="/project/new">
@@ -76,17 +67,19 @@ export function ActiveProjectsTable({ projects }: { projects: Project[] }) {
               <TableHead>Project Name</TableHead>
               <TableHead>Type</TableHead>
               <TableHead>Spent</TableHead>
-              <TableHead>Health</TableHead>
+              <TableHead className="w-[150px]">Health</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {projects.map((project) => (
               <TableRow key={project.name}>
                 <TableCell className="font-medium">{project.name}</TableCell>
-                <TableCell>{project.type}</TableCell>
+                <TableCell>
+                  <Badge variant="outline">{project.type}</Badge>
+                </TableCell>
                 <TableCell>{project.spent}</TableCell>
                 <TableCell>
-                  <HealthBadge health={project.health} />
+                  <HealthBar health={project.health} />
                 </TableCell>
               </TableRow>
             ))}

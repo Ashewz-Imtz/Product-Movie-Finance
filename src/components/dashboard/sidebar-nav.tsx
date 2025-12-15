@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -11,6 +12,7 @@ import {
   ReceiptText,
   Settings,
   Users,
+  FolderKanban,
 } from "lucide-react";
 
 import {
@@ -28,11 +30,11 @@ import { Badge } from "@/components/ui/badge";
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/projects", label: "Projects", icon: FolderKanban },
   { href: "/finance", label: "Finance", icon: ReceiptText },
   { href: "/budget", label: "Budget & Reports", icon: AreaChart },
   { href: "/cash-bank", label: "Cash & Bank", icon: Landmark },
   { href: "/vendors", label: "Vendors", icon: Users },
-  { href: "/project/new", label: "New Project", icon: Plus },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 
@@ -64,6 +66,18 @@ export function SidebarNav() {
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
+           <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                variant="outline"
+                className="mt-4 !bg-primary/10 !text-primary hover:!bg-primary/20"
+                icon={<Plus />}
+              >
+                <Link href="/project/new">
+                  New Project
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>

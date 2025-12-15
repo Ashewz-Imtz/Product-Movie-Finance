@@ -36,8 +36,8 @@ export default function NewProjectPage() {
     const newProject: Project = {
       name: projectTitle,
       type: selectedType as Project['type'],
-      spent: '$0',
-      health: 'Healthy',
+      spent: '₹0.00',
+      health: 100,
     };
 
     addProject(newProject);

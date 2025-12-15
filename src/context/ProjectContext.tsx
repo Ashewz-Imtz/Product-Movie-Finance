@@ -4,31 +4,34 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import type { Project } from '@/components/dashboard/active-projects-table';
 import type { Metric } from '@/components/dashboard/overview-cards';
+import { Film, Tv } from 'lucide-react';
 
 const initialProjects: Project[] = [
-  { name: "Project Phoenix", type: "Commercial", spent: "$250,000", health: "Healthy" },
-  { name: "The Serpent's Kiss", type: "Feature Film", spent: "$1,200,000", health: "Healthy" },
-  { name: "Downtown Chronicles", type: "TV Series", spent: "$850,000", health: "At Risk" },
-  { name: "Adrenaline Rush", type: "Commercial", spent: "$150,000", health: "Needs Attention" },
-  { name: "Echoes of Tomorrow", type: "Feature Film", spent: "$3,500,000", health: "Healthy" },
+  { name: "Summer Campaign TVC", type: "Advertisement", spent: "₹1,40,000.00", health: 80 },
+  { name: "Urban Life Docu", type: "Film", spent: "₹50,000.00", health: 95 },
+  { name: "Project Phoenix", type: "Commercial", spent: "$250,000", health: 75 },
+  { name: "The Serpent's Kiss", type: "Feature Film", spent: "$1,200,000", health: 85 },
+  { name: "Downtown Chronicles", type: "TV Series", spent: "$850,000", health: 50 },
+  { name: "Adrenaline Rush", type: "Commercial", spent: "$150,000", health: 30 },
+  { name: "Echoes of Tomorrow", type: "Feature Film", spent: "$3,500,000", health: 90 },
 ];
 
 const initialMetrics: Omit<Metric, 'Icon' | 'iconBg' | 'iconColor'>[] = [
   {
     title: "Total Budget",
-    value: "$1,250,000",
+    value: "₹23,00,000.00",
   },
   {
     title: "Actual Spend",
-    value: "$750,000",
+    value: "₹15,000.00",
   },
   {
-    title: "Pending Approvals",
-    value: "$50,000",
+    title: "Pending Approval",
+    value: "1",
   },
   {
-    title: "Pending Payments",
-    value: "$25,000",
+    title: "Pending Payment",
+    value: "1",
   },
 ];
 
@@ -48,6 +51,7 @@ export const ProjectProvider = ({ children }: { children: ReactNode }) => {
   const [metrics, setMetrics] = useState<Omit<Metric, 'Icon' | 'iconBg' | 'iconColor'>[]>(initialMetrics);
 
   const addProject = (project: Project) => {
+    // @ts-ignore
     setProjects((prevProjects) => [project, ...prevProjects]);
   };
 
