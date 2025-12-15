@@ -1,3 +1,4 @@
+
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { SidebarNav } from "@/components/dashboard/sidebar-nav";
 import { MainHeader } from "@/components/dashboard/main-header";
@@ -62,12 +63,16 @@ export default function ExpensesPage() {
           <Tabs defaultValue="all">
             <TabsList>
               <TabsTrigger value="all">All</TabsTrigger>
+              <TabsTrigger value="draft">Draft</TabsTrigger>
               <TabsTrigger value="to-approve">To Approve</TabsTrigger>
               <TabsTrigger value="approved">Approved</TabsTrigger>
               <TabsTrigger value="paid">Paid</TabsTrigger>
             </TabsList>
             <TabsContent value="all" className="pt-4">
               <ExpensesList />
+            </TabsContent>
+            <TabsContent value="draft" className="pt-4">
+              <p>No draft expenses.</p>
             </TabsContent>
             <TabsContent value="to-approve" className="pt-4">
               <p>No expenses to approve.</p>
