@@ -32,10 +32,6 @@ export default function CashBankPage() {
         <main className="flex-1 space-y-6 p-4 md:p-6 lg:p-10">
             <div className="flex items-center justify-between">
                 <h1 className="text-3xl font-bold">Cash Management</h1>
-                <Button>
-                    <Plus className="mr-2 h-4 w-4" />
-                    Add Funds
-                </Button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {cashBalances.map(item => (
