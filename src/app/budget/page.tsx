@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef } from 'react';
 import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 import { SidebarNav } from '@/components/dashboard/sidebar-nav';
 import { MainHeader } from '@/components/dashboard/main-header';
@@ -26,6 +26,8 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import type { Expense } from '@/components/expenses/expenses-list';
+import { useToast } from '@/hooks/use-toast';
+import { Input } from '@/components/ui/input';
 
 
 const plannedBudgetMock = {
@@ -53,6 +55,25 @@ const parseCurrency = (amount: string) => {
 export default function BudgetPage() {
   const { projects, expenses } = useProjects();
   const [selectedProject, setSelectedProject] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const { toast } = useToast();
+
+  const handleImportClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      // For now, we'll just show a toast.
+      // In a real app, you'd parse the file here.
+      toast({
+        title: "File Selected",
+        description: `${file.name} is ready for processing.`,
+      });
+    }
+  };
+
 
   const projectData = useMemo(() => {
     if (!selectedProject || !projects.find(p => p.name === selectedProject)) {
@@ -102,7 +123,14 @@ export default function BudgetPage() {
               </p>
             </div>
             <div className='flex items-center gap-2'>
-              <Button variant="outline">
+              <Input
+                type="file"
+                ref={fileInputRef}
+                onChange={handleFileChange}
+                className="hidden"
+                accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+              />
+              <Button variant="outline" onClick={handleImportClick}>
                 <Upload className='mr-2' />
                 Import
               </Button>
@@ -284,3 +312,5 @@ export default function BudgetPage() {
     </SidebarProvider>
   );
 }
+
+    
