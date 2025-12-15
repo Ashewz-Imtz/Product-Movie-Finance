@@ -34,11 +34,8 @@ const navItems = [
   { href: "#", label: "Cash & Bank", icon: Landmark },
   { href: "#", label: "Vendors", icon: Users },
   { href: "#", label: "New Project", icon: Plus },
+  { href: "#", label: "Settings", icon: Settings },
 ];
-
-const settingsNav = [
-    { href: "#", label: "Settings", icon: Settings },
-]
 
 export function SidebarNav() {
   const pathname = usePathname();
@@ -52,7 +49,7 @@ export function SidebarNav() {
           <h1 className="text-xl font-semibold">ProdFin</h1>
         </div>
       </SidebarHeader>
-      <SidebarContent className="flex flex-col justify-between">
+      <SidebarContent>
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.label}>
@@ -67,21 +64,6 @@ export function SidebarNav() {
               </Link>
             </SidebarMenuItem>
           ))}
-        </SidebarMenu>
-        <SidebarMenu>
-            {settingsNav.map((item) => (
-                 <SidebarMenuItem key={item.label}>
-                 <Link href={item.href} legacyBehavior passHref>
-                   <SidebarMenuButton
-                     isActive={pathname === item.href}
-                     icon={<item.icon />}
-                     tooltip={item.label}
-                   >
-                     {item.label}
-                   </SidebarMenuButton>
-                 </Link>
-               </SidebarMenuItem>
-            ))}
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
