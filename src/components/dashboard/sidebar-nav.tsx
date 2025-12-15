@@ -30,7 +30,7 @@ const navItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/finance", label: "Finance", icon: ReceiptText },
   { href: "/budget", label: "Budget & Reports", icon: AreaChart },
-  { href: "#", label: "Cash & Bank", icon: Landmark },
+  { href: "/cash-bank", label: "Cash & Bank", icon: Landmark },
   { href: "#", label: "Vendors", icon: Users },
   { href: "#", label: "New Project", icon: Plus },
   { href: "/settings", label: "Settings", icon: Settings },
