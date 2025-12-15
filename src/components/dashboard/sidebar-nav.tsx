@@ -7,7 +7,7 @@ import {
   KanbanSquare,
   Landmark,
   LayoutDashboard,
-  PlusSquare,
+  Plus,
   ReceiptText,
   Settings,
   Users,
@@ -28,11 +28,11 @@ import { Badge } from "@/components/ui/badge";
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
-  { href: "#", label: "Expenses", icon: ReceiptText },
+  { href: "/expenses", label: "Expenses", icon: ReceiptText },
   { href: "#", label: "Budget & Reports", icon: AreaChart },
   { href: "#", label: "Cash & Bank", icon: Landmark },
   { href: "#", label: "Vendors", icon: Users },
-  { href: "#", label: "New Project", icon: PlusSquare },
+  { href: "#", label: "New Project", icon: Plus },
 ];
 
 const settingsNav = [
