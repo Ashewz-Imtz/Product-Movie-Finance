@@ -1,4 +1,5 @@
 
+'use client';
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { SidebarNav } from "@/components/dashboard/sidebar-nav";
 import { MainHeader } from "@/components/dashboard/main-header";
@@ -8,25 +9,9 @@ import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useProjects, type Vendor } from "@/context/ProjectContext";
 
-const vendors = [
-  {
-    name: "Star Catering",
-    category: "Catering",
-    bank: "SBI",
-    account: "20334881122",
-    status: "Active",
-  },
-  {
-    name: "CineRentals Pvt Ltd",
-    category: "Camera Dept",
-    bank: "HDFC Bank",
-    account: "501002348811",
-    status: "Active",
-  },
-];
-
-const VendorCard = ({ vendor }: { vendor: (typeof vendors)[0] }) => (
+const VendorCard = ({ vendor }: { vendor: Vendor }) => (
   <Card>
     <CardContent className="p-6 relative">
       <div className="flex justify-between items-start">
@@ -51,9 +36,9 @@ const VendorCard = ({ vendor }: { vendor: (typeof vendors)[0] }) => (
       </div>
       
       <div className="flex items-center justify-between mt-6">
-        <Badge variant="outline" className="border-green-500 text-green-600 bg-green-50">
-            <span className="h-2 w-2 mr-2 rounded-full bg-green-500"></span>
-            Active
+        <Badge variant={vendor.status === 'Active' ? "outline" : "destructive"} className={vendor.status === 'Active' ? "border-green-500 text-green-600 bg-green-50" : ""}>
+            {vendor.status === 'Active' && <span className="h-2 w-2 mr-2 rounded-full bg-green-500"></span>}
+            {vendor.status}
         </Badge>
         <Link href="#" className="text-sm font-medium text-primary hover:underline">
           View Details
@@ -64,6 +49,7 @@ const VendorCard = ({ vendor }: { vendor: (typeof vendors)[0] }) => (
 );
 
 export default function VendorsPage() {
+  const { vendors } = useProjects();
   return (
     <SidebarProvider>
       <SidebarNav />
@@ -72,14 +58,6 @@ export default function VendorsPage() {
         <main className="flex-1 space-y-6 p-4 md:p-6 lg:p-10">
           <div className="flex items-center justify-between">
             <h1 className="text-3xl font-bold">Vendor Directory</h1>
-            <Tabs defaultValue="production" className="hidden md:block">
-              <TabsList>
-                <TabsTrigger value="production">Production</TabsTrigger>
-                <TabsTrigger value="accounts">Accounts</TabsTrigger>
-                <TabsTrigger value="approver">Approver</TabsTrigger>
-                <TabsTrigger value="admin">Admin</TabsTrigger>
-              </TabsList>
-            </Tabs>
           </div>
 
           <div className="flex items-center justify-between">

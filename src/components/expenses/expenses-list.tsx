@@ -1,10 +1,11 @@
+
 import {
   Card,
   CardContent,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-type Expense = {
+export type Expense = {
   id: string;
   payType: string;
   title: string;
@@ -15,42 +16,6 @@ type Expense = {
   category: string;
   date: string;
 };
-
-const expenses: Expense[] = [
-  {
-    id: "exp-001",
-    payType: "OFFICE PAY",
-    title: "Skypanels and Stands",
-    vendor: "CineRentals Pvt Ltd",
-    campaign: "Summer Campaign TVC",
-    amount: "₹45,000.00",
-    status: "Draft",
-    category: "Lighting",
-    date: "2025-12-15",
-  },
-  {
-    id: "exp-002",
-    payType: "OFFICE PAY",
-    title: "Lens Kit Advance",
-    vendor: "CineRentals Pvt Ltd",
-    campaign: "Urban Life Docu",
-    amount: "₹50,000.00",
-    status: "Submitted",
-    category: "Camera Dept",
-    date: "2025-12-15",
-  },
-  {
-    id: "exp-003",
-    payType: "OFFICE PAY",
-    title: "Alexa Mini Package - 3 Days",
-    vendor: "CineRentals Pvt Ltd",
-    campaign: "Summer Campaign TVC",
-    amount: "₹1,25,000.00",
-    status: "Approved",
-    category: "Camera Dept",
-    date: "2025-12-15",
-  },
-];
 
 const StatusBadge = ({ status }: { status: Expense["status"] }) => {
   const statusConfig = {
@@ -75,7 +40,11 @@ const StatusBadge = ({ status }: { status: Expense["status"] }) => {
 };
 
 
-export function ExpensesList() {
+export function ExpensesList({ expenses }: { expenses: Expense[] }) {
+  if (!expenses || expenses.length === 0) {
+    return <p>No expenses found.</p>;
+  }
+
   return (
     <div className="space-y-4">
       {expenses.map((expense) => (

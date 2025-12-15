@@ -1,4 +1,5 @@
 
+'use client';
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { SidebarNav } from "@/components/dashboard/sidebar-nav";
 import { MainHeader } from "@/components/dashboard/main-header";
@@ -14,8 +15,17 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
+import { useProjects } from "@/context/ProjectContext";
+import type { Expense } from "@/components/expenses/expenses-list";
 
 export default function ExpensesPage() {
+  const { expenses } = useProjects();
+  
+  const filterExpenses = (status: Expense['status'] | 'all') => {
+    if (status === 'all') return expenses;
+    return expenses.filter(e => e.status.toLowerCase() === status.toLowerCase());
+  }
+
   return (
     <SidebarProvider>
       <SidebarNav />
@@ -72,21 +82,21 @@ export default function ExpensesPage() {
             <TabsList>
               <TabsTrigger value="all">All</TabsTrigger>
               <TabsTrigger value="draft">Draft</TabsTrigger>
-              <TabsTrigger value="to-approve">To Approve</TabsTrigger>
+              <TabsTrigger value="submitted">To Approve</TabsTrigger>
               <TabsTrigger value="approved">Approved</TabsTrigger>
               <TabsTrigger value="paid">Paid</TabsTrigger>
             </TabsList>
             <TabsContent value="all" className="pt-4">
-              <ExpensesList />
+              <ExpensesList expenses={filterExpenses('all')} />
             </TabsContent>
             <TabsContent value="draft" className="pt-4">
-              <p>No draft expenses.</p>
+              <ExpensesList expenses={filterExpenses('Draft')} />
             </TabsContent>
-            <TabsContent value="to-approve" className="pt-4">
-              <p>No expenses to approve.</p>
+            <TabsContent value="submitted" className="pt-4">
+              <ExpensesList expenses={filterExpenses('Submitted')} />
             </TabsContent>
             <TabsContent value="approved" className="pt-4">
-              <p>No approved expenses.</p>
+               <ExpensesList expenses={filterExpenses('Approved')} />
             </TabsContent>
             <TabsContent value="paid" className="pt-4">
               <p>No paid expenses.</p>

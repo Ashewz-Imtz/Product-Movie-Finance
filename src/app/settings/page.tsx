@@ -44,7 +44,7 @@ export default function SettingsPage() {
   const [expenseHeads, setExpenseHeads] = useState(initialExpenseHeads);
   const [newCategory, setNewCategory] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const { setMetrics, setProjects } = useProjects();
+  const { updateAllMockData } = useProjects();
   const { toast } = useToast();
 
   const handleAddCategory = () => {
@@ -58,10 +58,7 @@ export default function SettingsPage() {
     setIsLoading(true);
     try {
       const mockData: MockDataOutput = await generateMockData();
-      setMetrics(mockData.metrics);
-      if (mockData.projects) {
-        setProjects(mockData.projects);
-      }
+      updateAllMockData(mockData);
       toast({
         title: "Mock Data Generated",
         description: "The dashboard and project list have been updated.",
