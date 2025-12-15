@@ -46,8 +46,8 @@ export function SidebarNav() {
     <Sidebar>
       <SidebarHeader>
         <div className="flex items-center gap-2">
-          <KanbanSquare className="size-8 text-sidebar-primary" />
-          <h1 className="text-xl font-semibold">ProdFin</h1>
+          <KanbanSquare className="size-8 text-primary" />
+          <h1 className="text-xl font-semibold text-sidebar-foreground">ProdFin</h1>
         </div>
       </SidebarHeader>
       <SidebarContent>
