@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useMemo, useRef } from 'react';
@@ -28,6 +27,7 @@ import { Button } from '@/components/ui/button';
 import type { Expense } from '@/components/expenses/expenses-list';
 import { useToast } from '@/hooks/use-toast';
 import { Input } from '@/components/ui/input';
+import { ImportBudgetDialog } from '@/components/budget/import-budget-dialog';
 
 
 const plannedBudgetMock = {
@@ -49,31 +49,23 @@ const formatCurrency = (amount: number) => {
 }
 
 const parseCurrency = (amount: string) => {
+    if (!amount) return 0;
     return parseFloat(amount.replace(/[^0-9.-]+/g, ""));
 }
 
 export default function BudgetPage() {
   const { projects, expenses } = useProjects();
   const [selectedProject, setSelectedProject] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
-  const handleImportClick = () => {
-    fileInputRef.current?.click();
+  const handleImport = (data: string) => {
+    // In a real app, you'd parse the CSV data and update the budget.
+    console.log('Importing data:', data);
+    toast({
+        title: "Budget Imported",
+        description: "The planned budget has been updated based on your import.",
+    });
   };
-
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      // For now, we'll just show a toast.
-      // In a real app, you'd parse the file here.
-      toast({
-        title: "File Selected",
-        description: `${file.name} is ready for processing.`,
-      });
-    }
-  };
-
 
   const projectData = useMemo(() => {
     if (!selectedProject || !projects.find(p => p.name === selectedProject)) {
@@ -123,17 +115,7 @@ export default function BudgetPage() {
               </p>
             </div>
             <div className='flex items-center gap-2'>
-              <Input
-                type="file"
-                ref={fileInputRef}
-                onChange={handleFileChange}
-                className="hidden"
-                accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
-              />
-              <Button variant="outline" onClick={handleImportClick}>
-                <Upload className='mr-2' />
-                Import
-              </Button>
+              <ImportBudgetDialog onImport={handleImport} />
               <div className="w-full max-w-xs">
                 <Select onValueChange={setSelectedProject}>
                   <SelectTrigger>
@@ -312,5 +294,3 @@ export default function BudgetPage() {
     </SidebarProvider>
   );
 }
-
-    
