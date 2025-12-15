@@ -23,10 +23,6 @@ import {
   Upload,
   Paperclip,
   Trash2,
-  Mail,
-  StickyNote,
-  History,
-  Settings2,
   List,
 } from "lucide-react";
 import Link from "next/link";
@@ -90,13 +86,8 @@ export function NewExpenseForm() {
         </div>
         <div className="space-y-6 overflow-auto pr-2">
            <Tabs defaultValue="details">
-            <TabsList className="grid w-full grid-cols-6">
+            <TabsList>
                 <TabsTrigger value="details"><List className="mr-2" /> Details</TabsTrigger>
-                <TabsTrigger value="line-items"><List className="mr-2" /> Line Items</TabsTrigger>
-                <TabsTrigger value="settings"><Settings2 className="mr-2" /> Settings</TabsTrigger>
-                <TabsTrigger value="email"><Mail className="mr-2" /> Email</TabsTrigger>
-                <TabsTrigger value="note"><StickyNote className="mr-2" /> Note</TabsTrigger>
-                <TabsTrigger value="history"><History className="mr-2" /> History</TabsTrigger>
             </TabsList>
             <TabsContent value="details">
                 <Card>
