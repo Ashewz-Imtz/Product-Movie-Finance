@@ -292,7 +292,7 @@ export function NewExpenseForm() {
                                         <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground">₹</span>
                                         <Input id="sgst-amount" type="number" defaultValue="0" className="pl-8" />
                                     </div>
-                                d_iv>
+                                </div>
                                  <div className="space-y-1">
                                     <Label htmlFor="igst-amount">IGST Amount</Label>
                                     <div className="relative">
@@ -315,5 +315,3 @@ export function NewExpenseForm() {
     </div>
   );
 }
-
-    
