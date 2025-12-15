@@ -24,6 +24,7 @@ import {
   Paperclip,
   Trash2,
   List,
+  FileText,
 } from "lucide-react";
 import Link from "next/link";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
@@ -31,6 +32,8 @@ import { Calendar } from "../ui/calendar";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../ui/tabs";
 import { Label } from "../ui/label";
 import { Switch } from "../ui/switch";
+import { useState, useRef } from "react";
+import Image from "next/image";
 
 const FormSection = ({
   title,
@@ -48,6 +51,38 @@ const FormSection = ({
 );
 
 export function NewExpenseForm() {
+  const [invoiceFile, setInvoiceFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      setInvoiceFile(file);
+      if (file.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          setPreviewUrl(reader.result as string);
+        };
+        reader.readAsDataURL(file);
+      } else {
+        setPreviewUrl(null);
+      }
+    }
+  };
+
+  const handleChooseFileClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleRemoveFile = () => {
+    setInvoiceFile(null);
+    setPreviewUrl(null);
+    if(fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  }
+
   return (
     <div className="flex flex-col h-full">
       <header className="flex items-center justify-between py-4 border-b">
@@ -74,14 +109,32 @@ export function NewExpenseForm() {
               <TabsTrigger value="controls">Zoom/Download Controls</TabsTrigger>
             </TabsList>
           </Tabs>
-          <Card className="flex-1 flex items-center justify-center bg-muted/20 border-dashed">
-            <div className="text-center p-8 rounded-lg bg-card border border-border shadow-sm">
-              <p className="text-muted-foreground mb-2">No Invoice File Uploaded</p>
-              <Button variant="outline">
-                <Paperclip className="mr-2 h-4 w-4" />
-                Choose Invoice File
-              </Button>
-            </div>
+          <Card className="flex-1 flex items-center justify-center bg-muted/20 border-dashed relative">
+             {previewUrl ? (
+              <div className="relative w-full h-full">
+                <Image src={previewUrl} alt="Invoice Preview" fill style={{ objectFit: 'contain' }} />
+                 <Button variant="destructive" size="icon" className="absolute top-2 right-2" onClick={handleRemoveFile}>
+                    <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+            ) : invoiceFile ? (
+                 <div className="text-center p-8 rounded-lg bg-card border border-border shadow-sm relative">
+                    <FileText className="mx-auto h-12 w-12 text-muted-foreground" />
+                    <p className="mt-2 text-muted-foreground">{invoiceFile.name}</p>
+                    <Button variant="destructive" size="icon" className="absolute top-2 right-2" onClick={handleRemoveFile}>
+                        <Trash2 className="h-4 w-4" />
+                    </Button>
+                </div>
+            ) : (
+              <div className="text-center p-8 rounded-lg bg-card border border-border shadow-sm">
+                <p className="text-muted-foreground mb-2">No Invoice File Uploaded</p>
+                <Input type="file" ref={fileInputRef} onChange={handleFileChange} className="hidden" />
+                <Button variant="outline" onClick={handleChooseFileClick}>
+                  <Paperclip className="mr-2 h-4 w-4" />
+                  Choose Invoice File
+                </Button>
+              </div>
+            )}
           </Card>
         </div>
         <div className="space-y-6 overflow-auto pr-2">
@@ -239,7 +292,7 @@ export function NewExpenseForm() {
                                         <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground">₹</span>
                                         <Input id="sgst-amount" type="number" defaultValue="0" className="pl-8" />
                                     </div>
-                                </div>
+                                d_iv>
                                  <div className="space-y-1">
                                     <Label htmlFor="igst-amount">IGST Amount</Label>
                                     <div className="relative">
@@ -262,3 +315,5 @@ export function NewExpenseForm() {
     </div>
   );
 }
+
+    
