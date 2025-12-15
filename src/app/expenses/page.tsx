@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Plus } from "lucide-react";
 import { ExpensesList } from "@/components/expenses/expenses-list";
+import Link from "next/link";
 
 export default function ExpensesPage() {
   return (
@@ -25,10 +26,12 @@ export default function ExpensesPage() {
                 <TabsTrigger value="paid">Paid</TabsTrigger>
               </TabsList>
             </Tabs>
-            <Button>
-              <Plus className="mr-2 h-4 w-4" />
-              New Expense
-            </Button>
+            <Link href="/expenses/new" passHref>
+              <Button>
+                <Plus className="mr-2 h-4 w-4" />
+                New Expense
+              </Button>
+            </Link>
           </div>
           <ExpensesList />
         </main>
