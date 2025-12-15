@@ -84,9 +84,11 @@ export default function VendorsPage() {
 
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-semibold">Vendors</h2>
-            <Button>
-              <Plus className="mr-2 h-4 w-4" />
-              Add Vendor
+            <Button asChild>
+              <Link href="/vendors/new">
+                <Plus className="mr-2 h-4 w-4" />
+                Add Vendor
+              </Link>
             </Button>
           </div>
 
