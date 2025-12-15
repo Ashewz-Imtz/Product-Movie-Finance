@@ -24,24 +24,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { useProjects } from '@/context/ProjectContext';
 
 export default function NewAdvancePage() {
-  const { advances, projects } = useProjects();
+  const { vendors, projects } = useProjects();
   const [selectedPayee, setSelectedPayee] = useState<string>('');
   const [selectedProject, setSelectedProject] = useState<string>('');
-
-  const uniquePayees = Array.from(new Set(advances.map(a => a.payee)));
-
-  useEffect(() => {
-    if (selectedPayee) {
-      const advanceForPayee = advances.find(a => a.payee === selectedPayee);
-      if (advanceForPayee) {
-        setSelectedProject(advanceForPayee.project);
-      } else {
-        setSelectedProject('');
-      }
-    } else {
-      setSelectedProject('');
-    }
-  }, [selectedPayee, advances]);
 
   return (
     <SidebarProvider>
@@ -67,14 +52,14 @@ export default function NewAdvancePage() {
               <form className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <Label htmlFor="payee">Payee</Label>
+                    <Label htmlFor="payee">Payee (Vendor)</Label>
                     <Select onValueChange={setSelectedPayee} value={selectedPayee}>
                       <SelectTrigger id="payee">
                         <SelectValue placeholder="Select Payee" />
                       </SelectTrigger>
                       <SelectContent>
-                        {uniquePayees.map(payee => (
-                           <SelectItem key={payee} value={payee}>{payee}</SelectItem>
+                        {vendors.map(vendor => (
+                           <SelectItem key={vendor.name} value={vendor.name}>{vendor.name}</SelectItem>
                         ))}
                       </SelectContent>
                     </Select>
