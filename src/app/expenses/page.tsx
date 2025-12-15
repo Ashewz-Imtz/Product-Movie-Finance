@@ -2,7 +2,7 @@ import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { SidebarNav } from "@/components/dashboard/sidebar-nav";
 import { MainHeader } from "@/components/dashboard/main-header";
 import { Button } from "@/components/ui/button";
-import { Plus, Upload, CreditCard } from "lucide-react";
+import { Plus, CreditCard } from "lucide-react";
 import { ExpensesList } from "@/components/expenses/expenses-list";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
@@ -20,10 +20,6 @@ export default function ExpensesPage() {
               <Button variant="outline" disabled>
                 <CreditCard className="mr-2 h-4 w-4" />
                 Record Payment
-              </Button>
-              <Button variant="outline">
-                <Upload className="mr-2 h-4 w-4" />
-                Select File
               </Button>
               <Button variant="outline">
                 <Plus className="mr-2 h-4 w-4" />
