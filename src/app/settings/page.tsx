@@ -10,6 +10,7 @@ import {
   CardHeader,
   CardTitle,
   CardContent,
+  CardDescription,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -22,6 +23,10 @@ import {
 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { generateMockData, type MockDataOutput } from '@/ai/flows/generate-mock-data';
+import { useProjects } from '@/context/ProjectContext';
+import { useToast } from "@/hooks/use-toast";
+
 
 const initialExpenseHeads = [
   'Art Dept',
@@ -38,11 +43,38 @@ const initialExpenseHeads = [
 export default function SettingsPage() {
   const [expenseHeads, setExpenseHeads] = useState(initialExpenseHeads);
   const [newCategory, setNewCategory] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const { setMetrics, setProjects } = useProjects();
+  const { toast } = useToast();
 
   const handleAddCategory = () => {
     if (newCategory.trim() && !expenseHeads.includes(newCategory.trim())) {
       setExpenseHeads([...expenseHeads, newCategory.trim()]);
       setNewCategory('');
+    }
+  };
+
+  const handleGenerateData = async () => {
+    setIsLoading(true);
+    try {
+      const mockData: MockDataOutput = await generateMockData();
+      setMetrics(mockData.metrics);
+      if (mockData.projects) {
+        setProjects(mockData.projects);
+      }
+      toast({
+        title: "Mock Data Generated",
+        description: "The dashboard and project list have been updated.",
+      });
+    } catch (error) {
+      console.error("Failed to generate mock data:", error);
+      toast({
+        variant: "destructive",
+        title: "Uh oh! Something went wrong.",
+        description: "Could not generate mock data.",
+      });
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -100,7 +132,7 @@ export default function SettingsPage() {
                 </CardContent>
               </Card>
             </div>
-            <div className="lg:col-span-1">
+            <div className="lg:col-span-1 space-y-8">
               <Card>
                 <CardHeader>
                   <CardTitle>Preferences</CardTitle>
@@ -120,6 +152,20 @@ export default function SettingsPage() {
                     </div>
                     <span className="font-semibold">₹50,000</span>
                   </div>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Developer</CardTitle>
+                  <CardDescription>
+                    Generate data to populate the application.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Button onClick={handleGenerateData} disabled={isLoading} className="w-full">
+                    <Plus className="mr-2 h-4 w-4" />
+                    {isLoading ? 'Generating...' : 'Generate Mock Data'}
+                  </Button>
                 </CardContent>
               </Card>
             </div>
