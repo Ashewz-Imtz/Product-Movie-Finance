@@ -1,21 +1,54 @@
 
 'use client';
 import { useState } from "react";
+import { useRouter } from 'next/navigation';
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { SidebarNav } from "@/components/dashboard/sidebar-nav";
-import { MainHeader } from "@/components/dashboard/main-header";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Clapperboard } from "lucide-react";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
+import { useProjects } from '@/context/ProjectContext';
+import type { Project } from "@/components/dashboard/active-projects-table";
+import { useToast } from "@/hooks/use-toast";
 
 const productionTypes = ["Advertisement", "Film", "Series", "Event", "Others"];
 
 export default function NewProjectPage() {
+  const router = useRouter();
+  const { toast } = useToast();
+  const { addProject } = useProjects();
   const [selectedType, setSelectedType] = useState("Advertisement");
+  const [projectTitle, setProjectTitle] = useState("");
+
+  const handleCreateProject = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!projectTitle.trim()) {
+      toast({
+        title: "Project title is required.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const newProject: Project = {
+      name: projectTitle,
+      type: selectedType as Project['type'],
+      spent: '$0',
+      health: 'Healthy',
+    };
+
+    addProject(newProject);
+    toast({
+      title: "Project Created",
+      description: `${projectTitle} has been added to your active projects.`,
+    });
+    router.push('/');
+  };
+
+
   return (
     <SidebarProvider>
       <SidebarNav />
@@ -33,20 +66,25 @@ export default function NewProjectPage() {
               <p className="text-muted-foreground mb-8">
                 Start tracking finances for a new production
               </p>
-              <form className="text-left space-y-6">
+              <form className="text-left space-y-6" onSubmit={handleCreateProject}>
                 <div className="space-y-2">
                   <Label htmlFor="project-title" className="text-xs font-semibold uppercase text-muted-foreground">Project Title</Label>
-                  <Input id="project-title" placeholder="e.g. Summer Campaign 2024" />
+                  <Input 
+                    id="project-title" 
+                    placeholder="e.g. Summer Campaign 2024"
+                    value={projectTitle}
+                    onChange={(e) => setProjectTitle(e.target.value)}
+                  />
                 </div>
                 <div className="space-y-3">
                   <Label className="text-xs font-semibold uppercase text-muted-foreground">Production Type</Label>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                     {productionTypes.map((type) => (
                       <Button
                         key={type}
                         variant={selectedType === type ? "default" : "outline"}
                         onClick={() => setSelectedType(type)}
-                        className={cn("w-full justify-center", selectedType === type ? 'bg-blue-600 hover:bg-blue-700' : 'bg-white hover:bg-gray-100 text-gray-800')}
+                        className={cn("w-full justify-center")}
                         type="button"
                       >
                         {type}
@@ -54,7 +92,7 @@ export default function NewProjectPage() {
                     ))}
                   </div>
                 </div>
-                <Button size="lg" className="w-full bg-gray-900 text-white hover:bg-gray-800">
+                <Button size="lg" className="w-full bg-gray-900 text-white hover:bg-gray-800" type="submit">
                   Create Project
                 </Button>
               </form>

@@ -4,11 +4,12 @@ import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 import { SidebarNav } from '@/components/dashboard/sidebar-nav';
 import { MainHeader } from '@/components/dashboard/main-header';
 import { OverviewCards, type Metric } from '@/components/dashboard/overview-cards';
-import { ActiveProjectsTable, type Project } from '@/components/dashboard/active-projects-table';
+import { ActiveProjectsTable } from '@/components/dashboard/active-projects-table';
 import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import { generateMockData, type MockDataOutput } from '@/ai/flows/generate-mock-data';
+import { useProjects } from '@/context/ProjectContext';
 
 const initialMetrics: Metric[] = [
   {
@@ -29,18 +30,9 @@ const initialMetrics: Metric[] = [
   },
 ];
 
-const initialProjects: Project[] = [
-  { name: "Project Phoenix", type: "Commercial", spent: "$250,000", health: "Healthy" },
-  { name: "The Serpent's Kiss", type: "Feature Film", spent: "$1,200,000", health: "Healthy" },
-  { name: "Downtown Chronicles", type: "TV Series", spent: "$850,000", health: "At Risk" },
-  { name: "Adrenaline Rush", type: "Commercial", spent: "$150,000", health: "Needs Attention" },
-  { name: "Echoes of Tomorrow", type: "Feature Film", spent: "$3,500,000", health: "Healthy" },
-];
-
-
 export default function DashboardPage() {
   const [metrics, setMetrics] = useState<Metric[]>(initialMetrics);
-  const [projects, setProjects] = useState<Project[]>(initialProjects);
+  const { projects, setProjects } = useProjects();
   const [isLoading, setIsLoading] = useState(false);
 
   const handleGenerateData = async () => {
@@ -49,7 +41,9 @@ export default function DashboardPage() {
       const mockData: MockDataOutput = await generateMockData();
       // The AI might not add the icon properties, so we map them here
       setMetrics(mockData.metrics.map((m, i) => ({ ...m, Icon: initialMetrics[i].Icon, iconBg: initialMetrics[i].iconBg, iconColor: initialMetrics[i].iconColor })));
-      setProjects(mockData.projects);
+      if (mockData.projects) {
+        setProjects(mockData.projects);
+      }
     } catch (error) {
       console.error("Failed to generate mock data:", error);
       // Optionally, show a toast notification to the user

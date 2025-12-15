@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -22,7 +23,7 @@ import { Plus } from "lucide-react";
 
 export type Project = {
   name: string;
-  type: "Commercial" | "Feature Film" | "TV Series";
+  type: "Commercial" | "Feature Film" | "TV Series" | "Advertisement" | "Film" | "Series" | "Event" | "Others";
   spent: string;
   health: "Healthy" | "At Risk" | "Needs Attention";
 };
