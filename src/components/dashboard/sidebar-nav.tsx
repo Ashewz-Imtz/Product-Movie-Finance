@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -12,8 +11,6 @@ import {
   ReceiptText,
   Settings,
   Users,
-  Coins,
-  Briefcase
 } from "lucide-react";
 
 import {
@@ -32,8 +29,6 @@ import { Badge } from "@/components/ui/badge";
 const navItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/finance", label: "Finance", icon: ReceiptText },
-  { href: "/advances", label: "Advances", icon: Coins },
-  { href: "/loans", label: "Loans", icon: Briefcase },
   { href: "#", label: "Budget & Reports", icon: AreaChart },
   { href: "#", label: "Cash & Bank", icon: Landmark },
   { href: "#", label: "Vendors", icon: Users },
