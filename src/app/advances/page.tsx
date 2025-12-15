@@ -3,7 +3,7 @@ import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { SidebarNav } from "@/components/dashboard/sidebar-nav";
 import { MainHeader } from "@/components/dashboard/main-header";
 import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
+import { ArrowLeft, Plus } from "lucide-react";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 
@@ -15,7 +15,14 @@ export default function AdvancesPage() {
         <MainHeader />
         <main className="flex-1 space-y-6 p-4 md:p-6">
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-semibold">Advance Payments</h1>
+            <div className="flex items-center gap-4">
+              <Button variant="ghost" size="icon" asChild>
+                <Link href="/finance">
+                  <ArrowLeft />
+                </Link>
+              </Button>
+              <h1 className="text-2xl font-semibold">Advance Payments</h1>
+            </div>
             <div className="flex items-center gap-2">
               <Button asChild>
                 <Link href="/advances/new">
