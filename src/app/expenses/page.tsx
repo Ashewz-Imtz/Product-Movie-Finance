@@ -21,10 +21,12 @@ export default function ExpensesPage() {
                 <CreditCard className="mr-2 h-4 w-4" />
                 Record Payment
               </Button>
-              <Button variant="outline">
-                <Plus className="mr-2 h-4 w-4" />
-                Basic Expense
-              </Button>
+              <Link href="/expenses/basic/new" passHref>
+                <Button variant="outline">
+                  <Plus className="mr-2 h-4 w-4" />
+                  Basic Expense
+                </Button>
+              </Link>
               <Link href="/expenses/new" passHref>
                 <Button>
                   <Plus className="mr-2 h-4 w-4" />
