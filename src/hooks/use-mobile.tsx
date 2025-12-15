@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 
 const MOBILE_BREAKPOINT = 768
@@ -7,11 +9,12 @@ export function useIsMobile() {
 
   React.useEffect(() => {
     const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
+    
     const onChange = () => {
       setIsMobile(mql.matches)
     }
-    
-    // Set the initial value on the client
+
+    // Set the initial value on the client after mount
     onChange();
 
     mql.addEventListener("change", onChange)
