@@ -1,4 +1,7 @@
 
+'use client';
+
+import { useProjects } from "@/context/ProjectContext";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { SidebarNav } from "@/components/dashboard/sidebar-nav";
 import { MainHeader } from "@/components/dashboard/main-header";
@@ -10,62 +13,43 @@ import type { LucideIcon } from "lucide-react";
 
 type Module = {
   title: string;
-  description: string;
   Icon: LucideIcon;
   iconBg: string;
   iconColor: string;
   openLink: string;
   addLink: string;
   addLabel: string;
+  amount: string;
 };
 
-const modules: Module[] = [
-  {
-    title: "Expenses",
-    description:
-      "Track daily production expenses, manage vendor bills, and monitor project spending.",
-    Icon: Banknote,
-    iconBg: "bg-blue-100 dark:bg-blue-900/50",
-    iconColor: "text-blue-600",
-    openLink: "/expenses",
-    addLink: "/expenses/new",
-    addLabel: "Add New Expenses",
-  },
-  {
-    title: "Advance Payments",
-    description:
-      "Manage advances given to crew, cast, and vendors. Track settlements and pending balances.",
-    Icon: Coins,
-    iconBg: "bg-yellow-100 dark:bg-yellow-900/50",
-    iconColor: "text-yellow-600",
-    openLink: "/advances",
-    addLink: "/advances/new",
-    addLabel: "Add New Advance",
-  },
-  {
-    title: "Loan Management",
-    description:
-      "Record loans taken for production or given to team members. Track repayment schedules.",
-    Icon: Briefcase,
-    iconBg: "bg-purple-100 dark:bg-purple-900/50",
-    iconColor: "text-purple-600",
-    openLink: "/loans",
-    addLink: "/loans/new",
-    addLabel: "Add New Loan",
-  },
-];
+const parseAmount = (amount: string): number => {
+    if (!amount || typeof amount !== 'string') return 0;
+    return parseFloat(amount.replace(/[^0-9.-]+/g, ''));
+};
+
+const formatAmount = (amount: number): string => {
+    return new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }).format(amount);
+}
 
 const ModuleCard = ({ module }: { module: Module }) => (
   <Card className="flex flex-col">
     <CardContent className="p-6 flex flex-col flex-1">
-      <div className={`p-3 rounded-lg ${module.iconBg} w-fit mb-4`}>
-        <module.Icon className={`h-6 w-6 ${module.iconColor}`} />
+      <div className="flex justify-between items-start mb-4">
+        <div className={`p-3 rounded-lg ${module.iconBg} w-fit`}>
+          <module.Icon className={`h-6 w-6 ${module.iconColor}`} />
+        </div>
+        <div className="text-right">
+            <p className="text-sm text-muted-foreground">Total Spent</p>
+            <p className="text-2xl font-bold">{module.amount}</p>
+        </div>
       </div>
-      <h3 className="text-xl font-semibold mb-2">{module.title}</h3>
-      <p className="text-muted-foreground mb-6 flex-1">
-        {module.description}
-      </p>
-      <div className="space-y-2">
+      <h3 className="text-xl font-semibold mb-2 flex-1">{module.title}</h3>
+      <div className="space-y-2 mt-auto">
         <Button asChild className="w-full" variant="default">
           <Link href={module.openLink}>
             <ExternalLink className="mr-2 h-4 w-4" />
@@ -84,6 +68,45 @@ const ModuleCard = ({ module }: { module: Module }) => (
 );
 
 export default function FinanceOperationsPage() {
+  const { expenses, advances } = useProjects();
+
+  const totalExpenses = expenses.reduce((acc, exp) => acc + parseAmount(exp.amount), 0);
+  const totalAdvances = advances.reduce((acc, adv) => acc + parseAmount(adv.amount), 0);
+  const totalLoans = 0; // No loan data yet
+
+  const modules: Module[] = [
+    {
+      title: "Expenses",
+      Icon: Banknote,
+      iconBg: "bg-blue-100 dark:bg-blue-900/50",
+      iconColor: "text-blue-600",
+      openLink: "/expenses",
+      addLink: "/expenses/new",
+      addLabel: "Add New Expenses",
+      amount: formatAmount(totalExpenses)
+    },
+    {
+      title: "Advance Payments",
+      Icon: Coins,
+      iconBg: "bg-yellow-100 dark:bg-yellow-900/50",
+      iconColor: "text-yellow-600",
+      openLink: "/advances",
+      addLink: "/advances/new",
+      addLabel: "Add New Advance",
+      amount: formatAmount(totalAdvances)
+    },
+    {
+      title: "Loan Management",
+      Icon: Briefcase,
+      iconBg: "bg-purple-100 dark:bg-purple-900/50",
+      iconColor: "text-purple-600",
+      openLink: "/loans",
+      addLink: "/loans/new",
+      addLabel: "Add New Loan",
+      amount: formatAmount(totalLoans)
+    },
+  ];
+
   return (
     <SidebarProvider>
       <SidebarNav />
