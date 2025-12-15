@@ -87,11 +87,11 @@ export function NewExpenseForm() {
     <div className="flex flex-col h-full">
       <header className="flex items-center justify-between py-4 border-b">
         <div className="flex items-center gap-4">
-          <Link href="/expenses" passHref>
-            <Button variant="ghost" size="icon">
+          <Button variant="ghost" size="icon" asChild>
+            <Link href="/expenses">
               <ArrowLeft />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
           <h1 className="text-xl font-semibold">New Expense</h1>
         </div>
         <div className="flex items-center gap-2">

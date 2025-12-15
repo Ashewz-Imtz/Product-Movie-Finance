@@ -29,18 +29,18 @@ export default function ExpensesPage() {
                 <CreditCard className="mr-2 h-4 w-4" />
                 Record Payment
               </Button>
-              <Link href="/expenses/basic/new" passHref>
-                <Button variant="outline">
+              <Button asChild variant="outline">
+                <Link href="/expenses/basic/new">
                   <Plus className="mr-2 h-4 w-4" />
                   Basic Expense
-                </Button>
-              </Link>
-              <Link href="/expenses/new" passHref>
-                <Button>
+                </Link>
+              </Button>
+              <Button asChild>
+                <Link href="/expenses/new">
                   <Plus className="mr-2 h-4 w-4" />
                   Add New
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           </div>
           <div className="flex items-center justify-between gap-4 rounded-lg border bg-card p-2">

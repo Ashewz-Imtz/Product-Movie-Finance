@@ -26,11 +26,11 @@ export function NewBasicExpenseForm() {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-4">
-        <Link href="/expenses" passHref>
-          <Button variant="ghost" size="icon">
+        <Button variant="ghost" size="icon" asChild>
+          <Link href="/expenses">
             <ArrowLeft />
-          </Button>
-        </Link>
+          </Link>
+        </Button>
         <h1 className="text-2xl font-semibold">Create New Basic Expense</h1>
       </div>
 
@@ -210,9 +210,9 @@ export function NewBasicExpenseForm() {
       </div>
 
       <div className="flex justify-end gap-4">
-        <Link href="/expenses" passHref>
-          <Button variant="outline">Back</Button>
-        </Link>
+        <Button asChild variant="outline">
+          <Link href="/expenses">Back</Link>
+        </Button>
         <Button>Save Expense</Button>
       </div>
     </div>

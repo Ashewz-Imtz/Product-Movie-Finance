@@ -66,18 +66,18 @@ const ModuleCard = ({ module }: { module: Module }) => (
         {module.description}
       </p>
       <div className="space-y-2">
-        <Link href={module.openLink} passHref>
-          <Button className="w-full" variant="default">
+        <Button asChild className="w-full" variant="default">
+          <Link href={module.openLink}>
             <ExternalLink className="mr-2 h-4 w-4" />
             Open
-          </Button>
-        </Link>
-        <Link href={module.addLink} passHref>
-          <Button className="w-full" variant="outline">
+          </Link>
+        </Button>
+        <Button asChild className="w-full" variant="outline">
+          <Link href={module.addLink}>
             <Plus className="mr-2 h-4 w-4" />
             {module.addLabel}
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
     </CardContent>
   </Card>
