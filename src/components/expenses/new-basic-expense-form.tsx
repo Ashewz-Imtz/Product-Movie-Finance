@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Card, CardContent } from "@/components/ui/card";
@@ -12,6 +13,7 @@ import { Calendar } from "../ui/calendar";
 import { Switch } from "../ui/switch";
 import { Label } from "../ui/label";
 import { RecordPaymentDialog } from "./record-payment-dialog";
+import { useProjects } from "@/context/ProjectContext";
 
 const FormSectionCard = ({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) => (
   <Card className={className}>
@@ -23,6 +25,7 @@ const FormSectionCard = ({ title, children, className }: { title: string; childr
 );
 
 export function NewBasicExpenseForm() {
+  const { projects, vendors } = useProjects();
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-4">
@@ -99,12 +102,29 @@ export function NewBasicExpenseForm() {
                           <SelectValue placeholder="Select..." />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="cine-rentals">CineRentals Pvt Ltd</SelectItem>
+                          {vendors.map(vendor => (
+                            <SelectItem key={vendor.name} value={vendor.name}>{vendor.name}</SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                       <Button variant="outline" size="icon">
                         <Plus className="h-4 w-4" />
                       </Button>
+                    </div>
+                </div>
+                 <div className="space-y-1">
+                   <Label htmlFor="project">PROJECT *</Label>
+                    <div className="flex items-center gap-2">
+                      <Select>
+                        <SelectTrigger id="project">
+                          <SelectValue placeholder="Select..." />
+                        </SelectTrigger>
+                        <SelectContent>
+                           {projects.map(project => (
+                            <SelectItem key={project.name} value={project.name}>{project.name}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     </div>
                 </div>
               </div>
