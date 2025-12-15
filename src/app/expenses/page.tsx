@@ -23,6 +23,7 @@ export default function ExpensesPage() {
         <MainHeader />
         <main className="flex-1 space-y-6 p-4 md:p-6">
           <div className="flex items-center justify-between">
+            <h1 className="text-2xl font-semibold">Expenses</h1>
             <div className="flex items-center gap-2">
               <Button variant="outline" disabled>
                 <CreditCard className="mr-2 h-4 w-4" />

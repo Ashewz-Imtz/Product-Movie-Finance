@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -28,7 +29,7 @@ import { Badge } from "@/components/ui/badge";
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/finance", label: "Expenses", icon: ReceiptText },
+  { href: "/finance", label: "Finance", icon: ReceiptText },
   { href: "#", label: "Budget & Reports", icon: AreaChart },
   { href: "#", label: "Cash & Bank", icon: Landmark },
   { href: "#", label: "Vendors", icon: Users },
