@@ -38,8 +38,8 @@ const modules: Module[] = [
     Icon: Coins,
     iconBg: "bg-yellow-100 dark:bg-yellow-900/50",
     iconColor: "text-yellow-600",
-    openLink: "#",
-    addLink: "#",
+    openLink: "/advances",
+    addLink: "/advances/new",
     addLabel: "Add New Advance",
   },
   {
@@ -49,8 +49,8 @@ const modules: Module[] = [
     Icon: Briefcase,
     iconBg: "bg-purple-100 dark:bg-purple-900/50",
     iconColor: "text-purple-600",
-    openLink: "#",
-    addLink: "#",
+    openLink: "/loans",
+    addLink: "/loans/new",
     addLabel: "Add New Loan",
   },
 ];
