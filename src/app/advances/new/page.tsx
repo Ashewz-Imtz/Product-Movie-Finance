@@ -1,4 +1,7 @@
 
+'use client';
+
+import { useState, useEffect } from 'react';
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { SidebarNav } from "@/components/dashboard/sidebar-nav";
 import { MainHeader } from "@/components/dashboard/main-header";
@@ -18,8 +21,28 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { Textarea } from "@/components/ui/textarea";
+import { useProjects } from '@/context/ProjectContext';
 
 export default function NewAdvancePage() {
+  const { advances, projects } = useProjects();
+  const [selectedPayee, setSelectedPayee] = useState<string>('');
+  const [selectedProject, setSelectedProject] = useState<string>('');
+
+  const uniquePayees = Array.from(new Set(advances.map(a => a.payee)));
+
+  useEffect(() => {
+    if (selectedPayee) {
+      const advanceForPayee = advances.find(a => a.payee === selectedPayee);
+      if (advanceForPayee) {
+        setSelectedProject(advanceForPayee.project);
+      } else {
+        setSelectedProject('');
+      }
+    } else {
+      setSelectedProject('');
+    }
+  }, [selectedPayee, advances]);
+
   return (
     <SidebarProvider>
       <SidebarNav />
@@ -45,25 +68,27 @@ export default function NewAdvancePage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label htmlFor="payee">Payee</Label>
-                    <Select>
+                    <Select onValueChange={setSelectedPayee} value={selectedPayee}>
                       <SelectTrigger id="payee">
                         <SelectValue placeholder="Select Payee" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="john-doe">John Doe</SelectItem>
-                        <SelectItem value="jane-smith">Jane Smith</SelectItem>
+                        {uniquePayees.map(payee => (
+                           <SelectItem key={payee} value={payee}>{payee}</SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </div>
                    <div className="space-y-2">
                     <Label htmlFor="project">Project</Label>
-                    <Select>
+                    <Select value={selectedProject} onValueChange={setSelectedProject}>
                       <SelectTrigger id="project">
                         <SelectValue placeholder="Select Project" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="summer-campaign">Summer Campaign TVC</SelectItem>
-                        <SelectItem value="urban-life">Urban Life Docu</SelectItem>
+                        {projects.map(project => (
+                          <SelectItem key={project.name} value={project.name}>{project.name}</SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </div>
