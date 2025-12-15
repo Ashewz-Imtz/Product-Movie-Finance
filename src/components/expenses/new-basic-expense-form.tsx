@@ -88,17 +88,17 @@ export function NewBasicExpenseForm() {
               </div>
             </FormSectionCard>
 
-            <FormSectionCard title="SUPPLIER INFO">
+            <FormSectionCard title="VENDOR INFO">
               <div className="space-y-4">
                  <div className="space-y-1">
-                  <Label htmlFor="supplier-gst">SUPPLIER GST</Label>
-                  <Input id="supplier-gst" />
+                  <Label htmlFor="vendor-gst">VENDOR GST</Label>
+                  <Input id="vendor-gst" />
                 </div>
                 <div className="space-y-1">
-                   <Label htmlFor="supplier">SUPPLIER *</Label>
+                   <Label htmlFor="vendor">VENDOR *</Label>
                     <div className="flex items-center gap-2">
                       <Select>
-                        <SelectTrigger id="supplier">
+                        <SelectTrigger id="vendor">
                           <SelectValue placeholder="Select..." />
                         </SelectTrigger>
                         <SelectContent>

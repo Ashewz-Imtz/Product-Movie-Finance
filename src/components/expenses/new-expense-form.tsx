@@ -199,28 +199,28 @@ export function NewExpenseForm() {
                                 </div>
                             </div>
                         </FormSection>
-                        <FormSection title="Supplier Info">
+                        <FormSection title="Vendor Info">
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-1">
-                                    <Label htmlFor="supplier">Supplier *</Label>
+                                    <Label htmlFor="vendor">Vendor *</Label>
                                     <div className="flex items-center gap-2">
                                         <Select>
-                                            <SelectTrigger id="supplier"><SelectValue placeholder="Select..." /></SelectTrigger>
+                                            <SelectTrigger id="vendor"><SelectValue placeholder="Select..." /></SelectTrigger>
                                             <SelectContent><SelectItem value="cine-rentals">CineRentals Pvt Ltd</SelectItem></SelectContent>
                                         </Select>
                                         <Button variant="outline" size="icon"><Plus className="h-4 w-4" /></Button>
                                     </div>
                                 </div>
                                 <div className="space-y-1">
-                                    <Label htmlFor="supplier-gst">Supplier GST</Label>
-                                    <Input id="supplier-gst" placeholder="Supplier's GST" />
+                                    <Label htmlFor="vendor-gst">Vendor GST</Label>
+                                    <Input id="vendor-gst" placeholder="Vendor's GST" />
                                 </div>
                             </div>
                         </FormSection>
                         <FormSection title="Payment Status">
                              <div className="space-y-1">
                                 <Label htmlFor="narration">Narration / Description</Label>
-                                <Textarea id="narration" placeholder="e.g. Use supplier master details" />
+                                <Textarea id="narration" placeholder="e.g. Use vendor master details" />
                             </div>
                         </FormSection>
                         <FormSection title="Expense Info">
