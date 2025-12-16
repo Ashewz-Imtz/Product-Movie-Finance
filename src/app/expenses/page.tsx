@@ -1,5 +1,6 @@
 
 'use client';
+import { useState, useMemo } from 'react';
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { SidebarNav } from "@/components/dashboard/sidebar-nav";
 import { MainHeader } from "@/components/dashboard/main-header";
@@ -20,10 +21,20 @@ import type { Expense } from "@/components/expenses/expenses-list";
 
 export default function ExpensesPage() {
   const { expenses } = useProjects();
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const filteredExpenses = useMemo(() => {
+    return expenses.filter(expense =>
+      expense.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      expense.vendor.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      expense.campaign.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+  }, [expenses, searchQuery]);
   
-  const filterExpenses = (status: Expense['status'] | 'all') => {
-    if (status === 'all') return expenses;
-    return expenses.filter(e => e.status.toLowerCase() === status.toLowerCase());
+  const filterExpensesByStatus = (status: Expense['status'] | 'all') => {
+    const expensesToFilter = filteredExpenses;
+    if (status === 'all') return expensesToFilter;
+    return expensesToFilter.filter(e => e.status.toLowerCase() === status.toLowerCase());
   }
 
   return (
@@ -65,8 +76,10 @@ export default function ExpensesPage() {
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
                 type="search"
-                placeholder="Search..."
+                placeholder="Search by title, vendor, or project..."
                 className="w-full rounded-lg bg-background pl-8"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
             <div className="flex items-center gap-2">
@@ -87,16 +100,16 @@ export default function ExpensesPage() {
               <TabsTrigger value="paid">Paid</TabsTrigger>
             </TabsList>
             <TabsContent value="all" className="pt-4">
-              <ExpensesList expenses={filterExpenses('all')} />
+              <ExpensesList expenses={filterExpensesByStatus('all')} />
             </TabsContent>
             <TabsContent value="draft" className="pt-4">
-              <ExpensesList expenses={filterExpenses('Draft')} />
+              <ExpensesList expenses={filterExpensesByStatus('Draft')} />
             </TabsContent>
             <TabsContent value="submitted" className="pt-4">
-              <ExpensesList expenses={filterExpenses('Submitted')} />
+              <ExpensesList expenses={filterExpensesByStatus('Submitted')} />
             </TabsContent>
             <TabsContent value="approved" className="pt-4">
-               <ExpensesList expenses={filterExpenses('Approved')} />
+               <ExpensesList expenses={filterExpensesByStatus('Approved')} />
             </TabsContent>
             <TabsContent value="paid" className="pt-4">
               <p>No paid expenses.</p>
