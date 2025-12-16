@@ -1,4 +1,6 @@
 
+'use client';
+
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { SidebarNav } from "@/components/dashboard/sidebar-nav";
 import { MainHeader } from "@/components/dashboard/main-header";
@@ -7,6 +9,7 @@ import { Plus, Landmark, Banknote, TrendingDown } from "lucide-react";
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { useProjects } from "@/context/ProjectContext";
 
 const cashBalances = [
     {
@@ -24,6 +27,9 @@ const cashBalances = [
 ]
 
 export default function CashBankPage() {
+  const { expenses } = useProjects();
+  const recentExpenses = expenses.slice(0, 5); // Get the 5 most recent expenses
+
   return (
     <SidebarProvider>
       <SidebarNav />
@@ -69,11 +75,22 @@ export default function CashBankPage() {
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            <TableRow>
-                                <TableCell colSpan={4} className="text-center text-muted-foreground py-12">
-                                    No cash expenses recorded yet.
-                                </TableCell>
-                            </TableRow>
+                            {recentExpenses.length > 0 ? (
+                                recentExpenses.map(expense => (
+                                    <TableRow key={expense.id}>
+                                        <TableCell>{expense.date}</TableCell>
+                                        <TableCell className="font-medium">{expense.title}</TableCell>
+                                        <TableCell>{expense.vendor}</TableCell>
+                                        <TableCell className="text-right">{expense.amount}</TableCell>
+                                    </TableRow>
+                                ))
+                            ) : (
+                                <TableRow>
+                                    <TableCell colSpan={4} className="text-center text-muted-foreground py-12">
+                                        No cash expenses recorded yet.
+                                    </TableCell>
+                                </TableRow>
+                            )}
                         </TableBody>
                     </Table>
                 </CardContent>
